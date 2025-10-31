@@ -3,7 +3,7 @@ from comms import get_all_combos, get_commutators_from_combo
 import json
 
 OUTPUT_FILENAME = "commutators.json"
-DEPTH = 1
+DEPTH = 0
 
 def main() -> None:
     combos = get_all_combos()

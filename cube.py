@@ -82,7 +82,20 @@ class Cube(pc.Cube):
                 mismatched.append(child)
 
         return mismatched
-        
+
+    def copy(self):
+        # create a base copy
+        new_cube = super().copy()
+        # turn it into your subclass without calling __init__
+        new_cube = self.__class__.__new__(self.__class__)
+        # copy children while preserving container type
+        new_cube.children = type(self.children)(c.copy() for c in self.children)
+        # copy solved cube
+        new_cube.solved = self.solved.copy()
+        # copy custom attributes
+        new_cube.corner_buffer = self.corner_buffer
+        return new_cube
+            
     @staticmethod                
     def compare_colors(cubie1, cubie2):
         colors1 = list(dict(cubie1).values())
